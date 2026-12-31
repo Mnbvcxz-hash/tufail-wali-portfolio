@@ -1,0 +1,432 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+<meta name="color-scheme" content="light dark" />
+<meta name="description" content="Tufail Wali — ACCA Part-Qualified accountant in Pakistan. Bookkeeping, bank reconciliation, accounts payable & receivable in Excel, invoice matching and month-end reports." />
+<link rel="icon" href="data:," />
+<title>Tufail Wali | Accountant &amp; Finance Specialist</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wght@500;600;700;800&family=IBM+Plex+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --bg:#f4f6f5; --surface:#ffffff; --surface2:#eef3f1;
+    --ink:#14201c; --muted:#52635c; --line:#d8e1dc;
+    --accent:#0b6e4f; --accent-ink:#ffffff; --accent-soft:#e2f0e9;
+    --gold:#b07d2b; --nav:rgba(244,246,245,.92);
+    --shadow:0 18px 40px rgba(20,32,28,.10);
+  }
+  @media (prefers-color-scheme: dark){
+    :root{
+      --bg:#0d1512; --surface:#15211c; --surface2:#1a2922;
+      --ink:#e8f0ec; --muted:#9db3a9; --line:#2a3d34;
+      --accent:#2fbf8f; --accent-ink:#08130e; --accent-soft:#17352a;
+      --gold:#d9a44a; --nav:rgba(13,21,18,.92);
+      --shadow:0 18px 40px rgba(0,0,0,.45);
+    }
+  }
+  *{box-sizing:border-box}
+  html{scroll-behavior:smooth}
+  @media (prefers-reduced-motion: reduce){ html{scroll-behavior:auto} *{transition:none!important} }
+  body{
+    margin:0; background:var(--bg); color:var(--ink);
+    font-family:"Archivo",system-ui,-apple-system,"Segoe UI",sans-serif;
+    line-height:1.55; -webkit-font-smoothing:antialiased;
+    padding-bottom:max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px));
+  }
+  a{color:var(--accent)}
+  .wrap{max-width:1080px;margin:0 auto;padding:0 20px}
+  .mono{font-family:"IBM Plex Mono",ui-monospace,monospace}
+
+  /* Nav */
+  nav{position:sticky;top:0;z-index:20;background:var(--nav);backdrop-filter:blur(10px);border-bottom:1px solid var(--line)}
+  .nav-in{display:flex;align-items:center;gap:16px;min-height:56px}
+  .brand{display:flex;align-items:center;gap:10px;font-weight:800;letter-spacing:-.01em;text-decoration:none;color:var(--ink)}
+  .monogram{width:36px;height:36px;border-radius:9px;background:var(--accent);color:var(--accent-ink);
+    display:grid;place-items:center;font-size:14px;font-weight:800;letter-spacing:.02em;flex:none}
+  .nav-links{margin-left:auto;display:flex;gap:4px;flex-wrap:wrap}
+  .nav-links a{color:var(--muted);text-decoration:none;font-size:14px;font-weight:600;
+    padding:8px 10px;min-height:36px;display:inline-flex;align-items:center;border-radius:8px}
+  .nav-links a:hover{color:var(--ink);background:var(--surface2)}
+  @media (max-width:620px){ .nav-links a{padding:8px 6px;font-size:13px} .brand .brand-name{display:none} }
+
+  /* Hero */
+  header{padding:56px 0 44px}
+  .hero{display:grid;grid-template-columns:1.15fr .85fr;gap:40px;align-items:center}
+  @media (max-width:820px){ .hero{grid-template-columns:1fr;gap:28px} header{padding:36px 0 32px} }
+  .kicker{font-family:"IBM Plex Mono",monospace;font-size:13px;font-weight:600;color:var(--accent);
+    text-transform:uppercase;letter-spacing:.14em;margin:0 0 14px}
+  h1{font-size:clamp(40px,7vw,64px);line-height:1.02;letter-spacing:-.025em;margin:0 0 16px;font-weight:800}
+  h1 .thin{display:block;font-size:.52em;font-weight:600;color:var(--muted);letter-spacing:-.01em;margin-top:10px;line-height:1.25}
+  .lede{font-size:17px;color:var(--muted);max-width:34em;margin:0 0 26px}
+  .cta-row{display:flex;gap:12px;flex-wrap:wrap}
+  .btn{display:inline-flex;align-items:center;gap:8px;min-height:48px;padding:12px 20px;border-radius:12px;
+    font-weight:700;font-size:15px;text-decoration:none;border:1px solid transparent;transition:transform .15s ease,background .15s ease}
+  .btn-primary{background:var(--accent);color:var(--accent-ink)}
+  .btn-primary:hover{transform:translateY(-1px)}
+  .btn-ghost{background:var(--surface);color:var(--ink);border-color:var(--line)}
+  .btn-ghost:hover{border-color:var(--accent);color:var(--accent)}
+  .hero-note{margin-top:18px;font-size:13.5px;color:var(--muted)}
+  .hero-note strong{color:var(--ink)}
+
+  /* Ledger card */
+  .ledger{background:var(--surface);border:1px solid var(--line);border-radius:18px;box-shadow:var(--shadow);overflow:hidden}
+  .ledger-head{display:flex;justify-content:space-between;align-items:center;gap:12px;
+    padding:16px 20px;border-bottom:2px solid var(--ink)}
+  .ledger-head .t{font-weight:800;letter-spacing:-.01em}
+  .ledger-head .s{font-family:"IBM Plex Mono",monospace;font-size:12px;color:var(--muted)}
+  .ledger ul{list-style:none;margin:0;padding:6px 20px 14px}
+  .ledger li{display:flex;justify-content:space-between;gap:16px;padding:11px 0;
+    border-bottom:1px dashed var(--line);font-size:14.5px}
+  .ledger li:last-child{border-bottom:none}
+  .ledger li b{font-weight:600}
+  .ledger li span{color:var(--muted);text-align:right}
+  .ledger .tick{color:var(--accent);font-weight:800;margin-right:8px}
+  .ledger-foot{padding:14px 20px;background:var(--accent-soft);font-size:13.5px;color:var(--ink);
+    display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap}
+  .ledger-foot b{font-family:"IBM Plex Mono",monospace}
+
+  /* Sections */
+  section{padding:44px 0}
+  section + section{border-top:1px solid var(--line)}
+  h2{font-size:clamp(26px,4vw,34px);letter-spacing:-.02em;margin:0 0 10px;font-weight:800}
+  .sub{color:var(--muted);max-width:42em;margin:0 0 28px}
+
+  /* Services */
+  .tier-toggle{display:inline-flex;background:var(--surface2);border:1px solid var(--line);
+    border-radius:12px;padding:4px;gap:4px;margin-bottom:22px;flex-wrap:wrap}
+  .tier-toggle button{appearance:none;border:0;background:transparent;color:var(--muted);
+    font:inherit;font-weight:700;font-size:14px;min-height:40px;padding:8px 16px;border-radius:9px;cursor:pointer}
+  .tier-toggle button[aria-pressed="true"]{background:var(--accent);color:var(--accent-ink)}
+  .services{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}
+  @media (max-width:860px){ .services{grid-template-columns:1fr} }
+  .service{background:var(--surface);border:1px solid var(--line);border-radius:16px;padding:24px;
+    display:flex;flex-direction:column}
+  .service h3{margin:0 0 8px;font-size:19px;letter-spacing:-.01em}
+  .service p{color:var(--muted);font-size:14.5px;margin:0 0 16px}
+  .service ul{list-style:none;margin:0 0 20px;padding:0;font-size:14px;display:grid;gap:8px}
+  .service ul li{padding-left:22px;position:relative}
+  .service ul li::before{content:"✓";position:absolute;left:0;color:var(--accent);font-weight:800}
+  .price{margin-top:auto;padding-top:16px;border-top:1px dashed var(--line);
+    display:flex;align-items:baseline;justify-content:space-between;gap:10px}
+  .price .amt{font-family:"IBM Plex Mono",monospace;font-size:26px;font-weight:600}
+  .price .per{font-size:12.5px;color:var(--muted)}
+  .service .order{margin-top:14px;text-align:center;justify-content:center}
+  .price-note{font-size:13.5px;color:var(--muted);margin-top:16px}
+
+  /* Skills */
+  .skills{display:flex;flex-wrap:wrap;gap:10px}
+  .chip{background:var(--surface);border:1px solid var(--line);border-radius:999px;
+    padding:9px 16px;font-size:14px;font-weight:600}
+  .chip.hot{background:var(--accent-soft);border-color:transparent;color:var(--ink)}
+
+  /* Experience */
+  .roles{display:grid;grid-template-columns:1fr 1fr;gap:16px}
+  @media (max-width:760px){ .roles{grid-template-columns:1fr} }
+  .role{background:var(--surface);border:1px solid var(--line);border-radius:16px;padding:24px}
+  .role .when{font-family:"IBM Plex Mono",monospace;font-size:12.5px;color:var(--gold);font-weight:600;
+    text-transform:uppercase;letter-spacing:.1em}
+  .role h3{margin:8px 0 6px;font-size:19px}
+  .role p{color:var(--muted);font-size:14.5px;margin:0}
+
+  /* Process */
+  .steps{display:grid;grid-template-columns:repeat(4,1fr);gap:16px;counter-reset:step}
+  @media (max-width:860px){ .steps{grid-template-columns:1fr 1fr} }
+  @media (max-width:520px){ .steps{grid-template-columns:1fr} }
+  .step{background:var(--surface);border:1px solid var(--line);border-radius:16px;padding:22px}
+  .step .n{font-family:"IBM Plex Mono",monospace;font-size:13px;font-weight:600;color:var(--accent);
+    border:1px solid var(--line);border-radius:8px;width:34px;height:34px;display:grid;place-items:center;margin-bottom:14px}
+  .step h3{margin:0 0 6px;font-size:16px}
+  .step p{margin:0;color:var(--muted);font-size:14px}
+
+  /* Platforms */
+  .platforms{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}
+  @media (max-width:860px){ .platforms{grid-template-columns:1fr} }
+  .platform{display:block;background:var(--surface);border:1px solid var(--line);border-radius:16px;
+    padding:22px;text-decoration:none;color:var(--ink);transition:border-color .15s ease,transform .15s ease}
+  a.platform:hover{border-color:var(--accent);transform:translateY(-2px)}
+  .platform .name{font-weight:800;font-size:17px;display:flex;justify-content:space-between;align-items:center}
+  .platform .name .arr{color:var(--accent);font-weight:800}
+  .platform .handle{font-family:"IBM Plex Mono",monospace;font-size:13px;color:var(--muted);margin:4px 0 10px;word-break:break-all}
+  .platform p{margin:0;color:var(--muted);font-size:14px}
+
+  /* FAQ */
+  details{background:var(--surface);border:1px solid var(--line);border-radius:14px;margin-bottom:10px}
+  summary{cursor:pointer;font-weight:700;padding:16px 20px;min-height:52px;display:flex;align-items:center;list-style:none}
+  summary::-webkit-details-marker{display:none}
+  summary::after{content:"+";margin-left:auto;color:var(--accent);font-size:20px;font-weight:800;padding-left:16px}
+  details[open] summary::after{content:"–"}
+  details .a{padding:0 20px 18px;color:var(--muted);font-size:14.5px}
+  details .a p{margin:0}
+
+  /* Footer CTA */
+  .final{background:var(--accent);color:var(--accent-ink);border-radius:20px;padding:36px 28px;text-align:center}
+  .final h2{color:inherit;margin-bottom:8px}
+  .final p{margin:0 auto 22px;max-width:36em;opacity:.92}
+  .final .btn{background:var(--surface);color:var(--ink)}
+  footer{padding:28px 0 40px;color:var(--muted);font-size:13.5px;
+    display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap}
+  footer a{color:var(--muted);font-weight:600;text-decoration:none;padding:6px 2px}
+  footer a:hover{color:var(--accent)}
+</style>
+</head>
+<body>
+
+<nav aria-label="Portfolio">
+  <div class="wrap nav-in">
+    <a class="brand" href="#top"><span class="monogram" aria-hidden="true">TW</span><span class="brand-name">Tufail Wali</span></a>
+    <div class="nav-links">
+      <a href="#services">Services</a>
+      <a href="#expertise">Expertise</a>
+      <a href="#experience">Experience</a>
+      <a href="#contact">Contact</a>
+    </div>
+  </div>
+</nav>
+
+<header id="top">
+  <div class="wrap hero">
+    <div>
+      <p class="kicker">ACCA Part-Qualified · Pakistan</p>
+      <h1>Tufail Wali
+        <span class="thin">Accountant &amp; Finance Specialist — bookkeeping, bank reconciliation and Excel finance work, done properly.</span>
+      </h1>
+      <p class="lede">I help businesses keep their books clean and their numbers trustworthy: day-to-day bookkeeping, bank reconciliations that actually tie out, payables and receivables tracked in Excel, and month-end reports you can act on.</p>
+      <div class="cta-row">
+        <a class="btn btn-primary" href="https://www.fiverr.com/tufailwali" target="_blank" rel="noopener">Hire me on Fiverr</a>
+        <a class="btn btn-ghost" href="#services">See services &amp; prices</a>
+      </div>
+      <p class="hero-note">Accounts Executive by profession · Co-Founder, <strong>Axone Consultants</strong></p>
+    </div>
+
+    <div class="ledger" aria-label="Profile summary">
+      <div class="ledger-head">
+        <span class="t">Profile at a glance</span>
+        <span class="s">TUFAIL WALI</span>
+      </div>
+      <ul>
+        <li><b><span class="tick">✓</span>Qualification</b><span>ACCA Part-Qualified</span></li>
+        <li><b><span class="tick">✓</span>Current role</b><span>Accounts Executive</span></li>
+        <li><b><span class="tick">✓</span>Also</b><span>Co-Founder, Axone Consultants</span></li>
+        <li><b><span class="tick">✓</span>Core tools</b><span>Excel · Spreadsheets</span></li>
+        <li><b><span class="tick">✓</span>Based in</b><span>Pakistan</span></li>
+        <li><b><span class="tick">✓</span>Works with</b><span>Clients worldwide, remote</span></li>
+      </ul>
+      <div class="ledger-foot"><span>Books balanced, every time.</span><b>Dr = Cr</b></div>
+    </div>
+  </div>
+</header>
+
+<main>
+  <section id="services">
+    <div class="wrap">
+      <h2>Services</h2>
+      <p class="sub">Three focused services, priced in clear packages. Pick a tier to see the price — the final quote is always confirmed after I see your actual transaction volume, so you never pay package price for bigger work, or big-work price for a small job.</p>
+
+      <div class="tier-toggle" role="group" aria-label="Package tier">
+        <button type="button" data-tier="0" aria-pressed="true">Basic</button>
+        <button type="button" data-tier="1" aria-pressed="false">Standard</button>
+        <button type="button" data-tier="2" aria-pressed="false">Premium</button>
+      </div>
+
+      <div class="services">
+        <article class="service">
+          <h3>Bookkeeping</h3>
+          <p>Clean, organised books in Excel — every transaction recorded, categorised and ready for reporting.</p>
+          <ul>
+            <li>Transaction recording &amp; categorisation</li>
+            <li>Invoice &amp; GRN booking</li>
+            <li>Ledger maintenance</li>
+            <li>Month-end summaries</li>
+          </ul>
+          <div class="price"><span class="amt" data-prices="30,75,140">$30</span><span class="per" data-tier-label>Basic package</span></div>
+          <a class="btn btn-primary order" href="https://www.fiverr.com/tufailwali" target="_blank" rel="noopener">Order on Fiverr</a>
+        </article>
+
+        <article class="service">
+          <h3>Bank Reconciliation</h3>
+          <p>Bank statements matched line by line against your books, with every difference found and explained.</p>
+          <ul>
+            <li>Statement-to-ledger matching</li>
+            <li>Unmatched items identified</li>
+            <li>Difference report with reasons</li>
+            <li>Opening-to-closing balance proof</li>
+          </ul>
+          <div class="price"><span class="amt" data-prices="25,60,110">$25</span><span class="per" data-tier-label>Basic package</span></div>
+          <a class="btn btn-primary order" href="https://www.fiverr.com/tufailwali" target="_blank" rel="noopener">Order on Fiverr</a>
+        </article>
+
+        <article class="service">
+          <h3>Accounts Payable &amp; Receivable</h3>
+          <p>Payables and receivables managed in Excel, so you always know who you owe and who owes you.</p>
+          <ul>
+            <li>AP / AR ledgers in Excel</li>
+            <li>Invoice matching</li>
+            <li>Ageing &amp; due-date tracking</li>
+            <li>Payment follow-up lists</li>
+          </ul>
+          <div class="price"><span class="amt" data-prices="30,70,130">$30</span><span class="per" data-tier-label>Basic package</span></div>
+          <a class="btn btn-primary order" href="https://www.fiverr.com/tufailwali/manage-accounts-payable-and-receivable-in-excel" target="_blank" rel="noopener">Order on Fiverr</a>
+        </article>
+      </div>
+      <p class="price-note">Prices in USD, as listed on Fiverr. Not sure which package fits? Message me with your transaction count first — I will tell you honestly.</p>
+    </div>
+  </section>
+
+  <section id="expertise">
+    <div class="wrap">
+      <h2>Expertise</h2>
+      <p class="sub">The work I do every day as an Accounts Executive, and the same care I bring to client work.</p>
+      <div class="skills">
+        <span class="chip hot">Bookkeeping</span>
+        <span class="chip hot">Bank Reconciliation</span>
+        <span class="chip hot">Excel</span>
+        <span class="chip">Accounts Payable</span>
+        <span class="chip">Accounts Receivable</span>
+        <span class="chip">Invoice Matching</span>
+        <span class="chip">Payments &amp; Approvals</span>
+        <span class="chip">GRNs &amp; Invoice Booking</span>
+        <span class="chip">Month-End Reports</span>
+        <span class="chip">Finance Dashboards</span>
+        <span class="chip">Tax &amp; Withholding</span>
+        <span class="chip">Audit Reporting</span>
+        <span class="chip">Data Entry</span>
+        <span class="chip">Spreadsheets</span>
+      </div>
+    </div>
+  </section>
+
+  <section id="experience">
+    <div class="wrap">
+      <h2>Experience</h2>
+      <p class="sub">Professional accounting work, not theory — payments, reconciliations and reporting handled daily.</p>
+      <div class="roles">
+        <article class="role">
+          <span class="when">Current role</span>
+          <h3>Accounts Executive</h3>
+          <p>Day-to-day finance operations: payment processing and approvals, GRN and invoice booking, purchase orders, bank and vendor reconciliations, tax matters, reimbursements, and reporting for audit. Work where a single wrong figure matters — so figures are checked, not assumed.</p>
+        </article>
+        <article class="role">
+          <span class="when">Since Feb 2025</span>
+          <h3>Co-Founder — Axone Consultants</h3>
+          <p>Co-founded Axone Consultants, offering accounting and finance support to businesses that need reliable books without hiring a full-time accountant.</p>
+        </article>
+        <article class="role">
+          <span class="when">Qualification</span>
+          <h3>ACCA Part-Qualified</h3>
+          <p>ACCA Part-Qualified with certificate — trained in financial accounting, management accounting and reporting standards, applied daily in professional practice.</p>
+        </article>
+        <article class="role">
+          <span class="when">Freelance</span>
+          <h3>Accountant for Remote Clients</h3>
+          <p>Bookkeeping, bank reconciliation and AP/AR services for clients through Fiverr and Freelancer, under the headline “Accountant | Bookkeeping &amp; Bank Reconciliation”.</p>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <section id="process">
+    <div class="wrap">
+      <h2>How working with me goes</h2>
+      <p class="sub">Simple and clear from the first message — no surprises on price or delivery.</p>
+      <div class="steps">
+        <div class="step"><div class="n">01</div><h3>Share the work</h3><p>Send your statements, invoices or ledgers and tell me what you need done.</p></div>
+        <div class="step"><div class="n">02</div><h3>Scope &amp; price</h3><p>I check the actual volume first, then confirm the exact price and timeline.</p></div>
+        <div class="step"><div class="n">03</div><h3>Work &amp; updates</h3><p>I do the work carefully and flag anything that does not match, with reasons.</p></div>
+        <div class="step"><div class="n">04</div><h3>Clean delivery</h3><p>You receive organised Excel files and a clear summary of what was done.</p></div>
+      </div>
+    </div>
+  </section>
+
+  <section id="contact">
+    <div class="wrap">
+      <h2>Find me &amp; get in touch</h2>
+      <p class="sub">The fastest way to start is a message on Fiverr or Freelancer — tell me about your books and I will reply with next steps.</p>
+      <div class="platforms">
+        <a class="platform" href="https://www.fiverr.com/tufailwali" target="_blank" rel="noopener">
+          <span class="name">Fiverr <span class="arr" aria-hidden="true">→</span></span>
+          <div class="handle">fiverr.com/tufailwali</div>
+          <p>Bookkeeping, bank reconciliation and AP/AR gigs with package pricing.</p>
+        </a>
+        <a class="platform" href="https://www.freelancer.com/u/tufailwali" target="_blank" rel="noopener">
+          <span class="name">Freelancer <span class="arr" aria-hidden="true">→</span></span>
+          <div class="handle">freelancer.com/u/tufailwali</div>
+          <p>Accountant | Bookkeeping &amp; Bank Reconciliation — Excel-based finance work.</p>
+        </a>
+        <div class="platform">
+          <span class="name">LinkedIn</span>
+          <div class="handle">tufailwali</div>
+          <p>Professional profile — Accounts Executive, ACCA Part-Qualified, Co-Founder at Axone Consultants.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section id="faq">
+    <div class="wrap">
+      <h2>Common questions</h2>
+      <p class="sub" style="margin-bottom:20px">Before you message me.</p>
+      <details>
+        <summary>What do you need from me to start?</summary>
+        <div class="a"><p>Your bank statements, invoices, or existing ledgers — whatever you have — plus a short note on what you want at the end. If records are messy or incomplete, say so; organising them is part of the work.</p></div>
+      </details>
+      <details>
+        <summary>How is the final price decided?</summary>
+        <div class="a"><p>Package prices are the starting point. Before any order, I look at your actual transaction volume and confirm the exact price — big work is never squeezed into a small package, and small work is never charged as big.</p></div>
+      </details>
+      <details>
+        <summary>What format will I receive?</summary>
+        <div class="a"><p>Organised Excel files with clear summaries, so you can see what was matched, what is outstanding, and why. Formulas are left working, not pasted values, wherever it helps you reuse the file.</p></div>
+      </details>
+      <details>
+        <summary>Is my financial data kept private?</summary>
+        <div class="a"><p>Yes. Client records are used only for the work you hired me for, and orders through Fiverr or Freelancer stay inside those platforms’ protections.</p></div>
+      </details>
+    </div>
+  </section>
+
+  <section style="border-top:none;padding-top:8px">
+    <div class="wrap">
+      <div class="final">
+        <h2>Books out of balance?</h2>
+        <p>Send me your statements or ledgers and I will tell you exactly what it takes to get them clean — before you pay anything.</p>
+        <a class="btn" href="https://www.fiverr.com/tufailwali" target="_blank" rel="noopener">Message Tufail Wali on Fiverr</a>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <div class="wrap" style="display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;width:100%">
+    <span>© Tufail Wali — Accountant &amp; Finance Specialist, Pakistan</span>
+    <span>
+      <a href="https://www.fiverr.com/tufailwali" target="_blank" rel="noopener">Fiverr</a> ·
+      <a href="https://www.freelancer.com/u/tufailwali" target="_blank" rel="noopener">Freelancer</a> ·
+      <a href="#top">Back to top</a>
+    </span>
+  </div>
+</footer>
+
+<script>
+(function(){
+  var labels = ["Basic package","Standard package","Premium package"];
+  var buttons = document.querySelectorAll(".tier-toggle button");
+  var amounts = document.querySelectorAll("[data-prices]");
+  var tierLabels = document.querySelectorAll("[data-tier-label]");
+  function setTier(i){
+    buttons.forEach(function(b){ b.setAttribute("aria-pressed", String(Number(b.dataset.tier) === i)); });
+    amounts.forEach(function(el){
+      var prices = el.dataset.prices.split(",");
+      el.textContent = "$" + prices[i];
+    });
+    tierLabels.forEach(function(el){ el.textContent = labels[i]; });
+  }
+  buttons.forEach(function(b){
+    b.addEventListener("click", function(){ setTier(Number(b.dataset.tier)); });
+  });
+})();
+</script>
+</body>
+</html>
